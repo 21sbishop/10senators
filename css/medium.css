@@ -1,0 +1,23 @@
+@media only screen and (min-width: 35rem) {
+
+    .site-header h1 {
+        font-size: 3rem;
+    }
+
+    .header-overline {
+        font-size: 0.8rem;
+    }
+
+    .header-sub {
+        font-size: 0.9rem;
+    }
+
+    .senator-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-photo-wrap {
+        aspect-ratio: 225 / 200;
+    }
+
+} /* end media query */

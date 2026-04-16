@@ -1,0 +1,338 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS. */
+html { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+
+/* Apply a natural box layout model to all elements */
+* { -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+/* ============================================
+   CSS CUSTOM PROPERTIES
+   ============================================ */
+:root {
+    --clr-bg:        #0d1117;
+    --clr-surface:   #161b22;
+    --clr-border:    #30363d;
+    --clr-accent:    #c9a84c;
+    --clr-accent2:   #e8d5a3;
+    --clr-dem:       #3a6ea5;
+    --clr-rep:       #a53a3a;
+    --clr-ind:       #3a8a5a;
+    --clr-text:      #e6edf3;
+    --clr-muted:     #8b949e;
+    --ff-display:    'Playfair Display', Georgia, serif;
+    --ff-body:       'Source Sans 3', sans-serif;
+    --radius:        4px;
+    --shadow:        0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+body {
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    font-family: var(--ff-body);
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.site-header {
+    background: linear-gradient(160deg, #1a2233 0%, #0d1117 60%);
+    border-bottom: 2px solid var(--clr-accent);
+    padding: 2rem 1rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.site-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.header-seal {
+    font-size: 2.5rem;
+    color: var(--clr-accent);
+    text-shadow: 0 0 20px rgba(201,168,76,0.5);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(201,168,76,0.3); }
+    to   { text-shadow: 0 0 30px rgba(201,168,76,0.7); }
+}
+
+.header-overline {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--clr-muted);
+}
+
+.site-header h1 {
+    margin: 0;
+    font-family: var(--ff-display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--clr-accent2);
+    letter-spacing: 0.02em;
+}
+
+.header-sub {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--clr-muted);
+    letter-spacing: 0.1em;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.filter-nav {
+    background-color: var(--clr-surface);
+    border-bottom: 1px solid var(--clr-border);
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--clr-border);
+    color: var(--clr-muted);
+    font-family: var(--ff-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--clr-accent);
+    color: var(--clr-accent);
+}
+
+.filter-btn.active {
+    background-color: var(--clr-accent);
+    border-color: var(--clr-accent);
+    color: #0d1117;
+}
+
+/* ============================================
+   MAIN / GRID
+   ============================================ */
+main {
+    flex: 1;
+    padding: 1.5rem 1rem;
+}
+
+.senator-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   SENATOR CARD
+   ============================================ */
+.senator-card {
+    background-color: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeIn 0.3s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.senator-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* Party-based left border accent */
+.senator-card.Democrat  { border-left: 4px solid var(--clr-dem); }
+.senator-card.Republican { border-left: 4px solid var(--clr-rep); }
+.senator-card.Independent { border-left: 4px solid var(--clr-ind); }
+
+.card-photo-wrap {
+    width: 100%;
+    aspect-ratio: 225 / 275;
+    overflow: hidden;
+    background: #1c2330;
+    position: relative;
+}
+
+.card-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.senator-card:hover .card-photo-wrap img {
+    transform: scale(1.04);
+}
+
+.card-body {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.card-name {
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin: 0 0 0.1rem;
+    line-height: 1.2;
+}
+
+.card-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.card-party {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+}
+
+.card-party.Democrat   { background: rgba(58,110,165,0.25); color: #6fa8d6; }
+.card-party.Republican { background: rgba(165,58,58,0.25);  color: #d67a7a; }
+.card-party.Independent{ background: rgba(58,138,90,0.25);  color: #7ac9a0; }
+
+.card-state {
+    font-size: 0.75rem;
+    color: var(--clr-muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.card-rank {
+    font-size: 0.75rem;
+    color: var(--clr-muted);
+    text-transform: capitalize;
+}
+
+.card-stat-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.25rem;
+}
+
+.card-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    color: var(--clr-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.stat-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--clr-accent2);
+}
+
+.card-gender {
+    font-size: 0.75rem;
+    color: var(--clr-muted);
+}
+
+.card-office {
+    font-size: 0.75rem;
+    color: var(--clr-muted);
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--clr-border);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.site-footer {
+    background-color: var(--clr-surface);
+    border-top: 1px solid var(--clr-border);
+    padding: 1.25rem 1rem;
+    text-align: center;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+}
+
+.footer-name {
+    color: var(--clr-accent2);
+    font-family: var(--ff-display);
+    font-weight: 700;
+}
+
+.footer-divider {
+    color: var(--clr-border);
+}
+
+.footer-assignment {
+    color: var(--clr-muted);
+    letter-spacing: 0.05em;
+}
